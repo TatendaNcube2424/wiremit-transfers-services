@@ -1,4 +1,4 @@
--- Query A: Pending transfers older than one hour, with both party names.
+\echo 'Query A: Pending transfers older than one hour, with both party names.'
 SELECT
     t.id AS transfer_id,
     c.name AS customer_name,
@@ -14,7 +14,7 @@ WHERE t.status = 'PENDING'
   AND t.created_at < CURRENT_TIMESTAMP - INTERVAL '1 hour'
 ORDER BY t.created_at;
 
--- Query B: Current-month totals per customer, including every transfer status.
+\echo 'Query B: Current-month totals per customer, including every transfer status.'
 -- Customers with no current-month transfers are retained with zero totals.
 SELECT
     c.id AS customer_id,
@@ -29,7 +29,7 @@ LEFT JOIN transfers AS t
 GROUP BY c.id, c.name
 ORDER BY total_transfer_amount DESC, c.id;
 
--- Query C: Customers for whom no transfer has ever been recorded.
+\echo 'Query C: Customers for whom no transfer has ever been recorded.'
 SELECT
     c.id AS customer_id,
     c.name AS customer_name,
